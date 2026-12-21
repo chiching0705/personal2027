@@ -1,18 +1,39 @@
 const $=s=>document.querySelector(s), modal=$('dialog'), panel=$('article')
 const opts=JSON.parse(localStorage.room||'[0,0,0,0]')
-const choices=[['壁纸','奶油米','浅粉','浅蓝','酒红','墨绿'],['花艺','白瓷 · 粉百合','玻璃 · 铁线莲','彩瓷 · 玫瑰'],['饮品','咖啡','珍珠奶茶','清水'],['光线','跟随本地时间','清晨','白天','傍晚','夜晚']]
+const choices=[['壁纸','奶油米','浅粉','浅蓝','酒红','墨绿'],['花艺','白瓷 · 粉百合','玻璃 · 铁线莲','彩瓷 · 玫瑰','黑釉 · 牡丹','青陶 · 水仙','蓝瓷 · 樱花','琥珀 · 郁金香'],['饮品','咖啡','珍珠奶茶','清水','冰抹茶拿铁','柠檬茶','卡布奇诺','西柚气泡水'],['光线','跟随本地时间','清晨','白天','傍晚','夜晚']]
+
+// Blend adjacent views for 40 minutes around each local time boundary.
+function daylight(minutes,manual){
+ const weights=[0,0,0,0]
+ if(manual){weights[manual-1]=1;return weights}
+ const starts=[301,421,961,1081]
+ let active=3
+ for(const [i,start] of starts.entries()){
+  const t=(minutes-start+20)/40
+  if(t>=0&&t<=1){
+   weights[i]=t*t*(3-2*t)
+   weights[(i+3)%4]=1-weights[i]
+   return weights
+  }
+  if(t>1)active=i
+ }
+ weights[active]=1
+ return weights
+}
 function render(){
- const d=new Date(),m=d.getHours()*60+d.getMinutes()
- const phase=opts[3]||(m<=300?4:m<=420?1:m<=960?2:m<=1080?3:4)
+ const d=new Date()
+ const weights=daylight(d.getHours()*60+d.getMinutes()+d.getSeconds()/60,opts[3])
+ const [dawn,day,sunset,night]=weights
  const css=document.body.style
- css.setProperty('--lamp',phase===4?'radial-gradient(ellipse at 40% 60%,#ffbf6266,transparent 64%),linear-gradient(90deg,#34190855,transparent 55%,#14102977)':phase===1?'radial-gradient(at 30% 20%,#fff6db44,transparent)':'transparent')
+ document.querySelectorAll('.sky i').forEach((el,i)=>el.style.opacity=weights[i])
+ css.setProperty('--night',night)
+ css.setProperty('--dawn',dawn)
  css.setProperty('--paint',['transparent','#ffd6e1','#cae3ff','#853846','#366156'][opts[0]])
- css.setProperty('--light',['','brightness(.88)','none','sepia(.38) saturate(1.55) brightness(.94)','brightness(.68) sepia(.45) saturate(1.65)'][phase])
- css.setProperty('--sky',['','linear-gradient(#afd5fa,#ffcb96)','linear-gradient(#80bdfa99,transparent)','linear-gradient(#d76d68,#ffaf49)','radial-gradient(white 1px, transparent 1.5px) 0 0/37px 59px,linear-gradient(#0b1533,#354567)'][phase])
- document.body.classList.toggle('dark',opts[0]>2||phase===4)
- $('#flowers').src='assets/'+[0,3,4][opts[1]]+'.webp'
- $('#cup').src='assets/'+(5+opts[2])+'.webp'
- $('#cup').classList.toggle('tall',opts[2]>0)
+ css.setProperty('--light','brightness('+(1-.35*night-.13*dawn-.08*sunset)+') sepia('+(.45*night+.34*sunset)+') saturate('+(1+.35*night+.48*sunset)+')')
+ document.body.classList.toggle('dark',opts[0]>2||night>.6)
+ $('#flowers').src='assets/'+[0,3,4,9,10,11,12][opts[1]]+'.webp'
+ $('#cup').src='assets/'+[5,6,7,13,14,15,16][opts[2]]+'.webp'
+ $('#cup').classList.toggle('tall',[1,2,3,6].includes(opts[2]))
  $('time').textContent=d.toTimeString().slice(0,5)
  $('#dateLine').textContent=d.toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'}).toUpperCase()
 }
@@ -47,12 +68,12 @@ $('#music').onclick=async function(){
 const names=['记账','待办清单','三餐记录','截止日期','阅读 / 观影','睡眠记录']
 names.forEach((name,i)=>{
  const b=document.createElement('button')
- b.style.left=[4,35,66][i%3]+'%';b.style.top=i<3?'7%':'56%'
+ b.style.left=[8,35.5,62.5][i%3]+'%';b.style.top=i<3?'12%':'56%'
  b.innerHTML='<span>'+name+'</span>'
  function photo(){
  if(!localStorage['photo'+i])return
  const img=b.querySelector('img')||document.createElement('img')
- img.src=localStorage['photo'+i];img.style.rotate=[7,0,-8][i]+'deg';b.prepend(img)
+ img.src=localStorage['photo'+i];img.style.rotate=[6,-2,-7][i]+'deg';img.style.left=[26,25,24][i]+'%';b.prepend(img)
  }
  photo();b.onclick=()=>openPage(i,photo);$('#board').append(b)
 })
