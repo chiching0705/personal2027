@@ -4,7 +4,7 @@ dialog{width:min(92vw,420px);padding:30px;border:none;border-radius:20px;backgro
 main,section,.room,.paint,.sky,.lace,header,.sky i{position:absolute;inset:0}
 main{overflow:hidden;--ease:1.15s cubic-bezier(.65,0,.22,1)}
 header{bottom:auto;z-index:5;padding:2.2vh 3vw}
-#desk{cursor:pointer;transition:transform var(--ease);isolation:isolate}
+#desk{transition:transform var(--ease);isolation:isolate}
 .room{overflow:hidden;background:url(assets/room.webp) top/100% 92% no-repeat,#53301c;filter:var(--light);transition:filter 1.8s}
 .room:before{content:"";position:absolute;inset:91% 0 0;background:linear-gradient(#bc8151,#673817 6%,#301505dd 61%,#130b07 65%,#432212 72%),url(assets/room.webp) bottom/100% 600%;box-shadow:0 -2px 4px #6f3616}
 .paint{bottom:31%;background:var(--paint);mix-blend-mode:multiply;mask-image:linear-gradient(90deg,black 74%,transparent 79%)}
@@ -15,44 +15,52 @@ header{bottom:auto;z-index:5;padding:2.2vh 3vw}
 .sky i:nth-child(3){background-image:url(assets/sky2.webp)}
 .sky i:nth-child(4){background-image:url(assets/sky3.webp)}
 .sky:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 84%,#d1c1a5 84%,white 86%,#efdecb 89%,transparent 89%);box-shadow:inset 0 -7px 12px #38290a44}
-.lace{left:77%;right:9%;bottom:30%;background:linear-gradient(95deg,transparent,#fff7ea 30%,#fff9 52%,#fffefaeb 62%,#fff4 78%,transparent);transform-origin:top;animation:sway 7s ease-in-out infinite alternate}
-@keyframes sway{to{transform:skew(-4deg)}}
+.lace{left:77%;right:9%;bottom:30%;background:linear-gradient(95deg,transparent,#fff7ea 30%,#fff9 52%,#fffefaeb 62%,#fff4 78%,transparent)}
+
 .room:after,.paint:after{content:"";position:absolute;inset:0;transition:opacity 1.8s}
 .room:after{background:radial-gradient(ellipse at 40% 60%,#ffbf6266,transparent 65%),linear-gradient(90deg,#34190855,transparent 60%);opacity:var(--night)}
 .paint:after{background:radial-gradient(at 30% 20%,#fff6db88,transparent);opacity:var(--dawn)}
 .item{position:absolute;bottom:21%;filter:drop-shadow(-.45vw .65vh .28vw #260f0577) drop-shadow(0 2px 1px #36190866)}
 #flowers{left:-3%;width:28%;height:60%;z-index:1;bottom:18%}
-.rack{left:16%;width:24%;height:34%}
+.rack{transform:scaleX(-1);left:16%;width:24%;height:34%}
 .pens{right:13%;width:14%;height:39%}
 #cup{right:.8%;width:14%;height:22%;bottom:16%}
 #cup.tall{width:10%;height:31%;right:2%}
 .clock{right:26%;bottom:23%;background:linear-gradient(125deg,#f4ebe0,#c5b49e);box-shadow:inset 2px -4px 4px #997d63,2px -3px 0 #fffaf0;border-radius:1vw;padding:.65vw;transform:perspective(400px) rotateY(-9deg);font:3.3vw monospace}
 time{display:block;background:#403831;color:#fff9de;padding:.3vw .55vw;border-radius:.55vw;text-shadow:0 0 5px #ffe3b5;letter-spacing:-.15vw}
 .book{width:40%;height:23%;left:30%;bottom:8%}.book img{width:100%;height:100%}
-canvas{position:absolute;width:100%;height:200%;bottom:0;left:0}
-.center{position:absolute;top:56%;left:50%;translate:-50% -50%;text-align:center;white-space:nowrap}
-h1{font: min(6.4vw,11vh)/1 script;margin:.08em 0}
-#dateLine,.hint{letter-spacing:.2em;font-size:clamp(11px,1vw,16px)}
-.hint svg{display:none}.dark .center,.dark:not(.up) .brand{color:#fff6df;text-shadow:0 1px 6px #381e0b88}
-#wall{pointer-events:none;transform:translateY(-25%) scale(.4);transition:transform var(--ease),filter 1.8s;filter:var(--light)}
+
+.room:after{pointer-events:none}
+.book,.book:hover{padding:0;background:none;box-shadow:none}
+.book span{position:absolute;top:46%;left:50%;translate:-50% -50%;background:#fff9eae6;border-radius:30px;padding:5px 14px;font-size:clamp(11px,1vw,16px);white-space:nowrap;opacity:0;transition:opacity .2s}
+.book:is(:hover,:focus-visible) span{opacity:1}
+main{--w:35%;--h:33%;--x:.35;--y:.33}
+#enter{position:absolute;left:50%;top:27%;translate:-50% -50%;width:var(--w);height:var(--h);background:#fff2dca8;backdrop-filter:blur(3px);padding:0;border-radius:0;display:grid;align-content:center;justify-items:center;transition:opacity .25s,background .25s;white-space:nowrap}
+#enter:hover{background:#fff2dcbb}
+.title{font:min(8.4vw,15vh)/1.08 script;margin:.03em 0}
+#dateLine,.hint{letter-spacing:.18em;font-size:clamp(11px,1vw,16px)}
+.dark:not(.up) .brand{color:#fff6df;text-shadow:0 1px 6px #381e0b88}
+.up #enter{opacity:0;pointer-events:none}
+#wall{pointer-events:none;transform:translateY(-23%) scale(var(--x),var(--y));transition:transform var(--ease),filter 1.8s;filter:var(--light)}
 #board{position:absolute;inset:0;background:url(assets/felt.webp) center/100% 100%;outline:1.2vw solid #91623f;box-shadow:0 2vw 3vw 1vw #3b1c0b66,inset 0 0 2vw #47210688}
 #board button{position:absolute;width:30%;height:38%;background:none;padding:0}
 #board span,#back{opacity:0;transition:opacity .25s}
 #board span{position:absolute;bottom:0;left:50%;translate:-50%;white-space:nowrap;background:#fffbefed;padding:5px 16px;border-radius:30px;font-size:clamp(12px,1.8vh,18px);box-shadow:0 2px 6px #452a1726}
 #board img{position:absolute;width:51%;height:67%;top:15%;object-fit:cover}
 #back{position:absolute;bottom:2%;left:50%;translate:-50%}
-.up #desk{transform:scale(2.5) translateY(25%)}
+.up #desk{transform:scale(calc(1 / var(--x)),calc(1 / var(--y))) translateY(23%)}
 .up #wall{transform:none;pointer-events:auto;filter:none}
 .up #board span,.up #back{opacity:1;transition-delay:.85s}
 .up #board button:hover span{background:white;scale:1.08}
 @media(max-aspect-ratio: 5/4){
  #flowers{height:43%}.rack{height:23%}.pens{height:26%}#cup{height:14%}#cup.tall{height:22%}
- .book{height:17%;bottom:10%}#wall{transform:translateY(-25%) scale(.65,.36)}
- h1{font-size:11vw}.brand{font-size:14px}#board span{padding:4px 7px}
+ .book{height:17%;bottom:10%}main{--w:58%;--h:28%;--x:.58;--y:.28}
+ .title{font-size:13vw}.brand{font-size:14px}#board span{padding:4px 7px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#flowers[src$="/11.webp"]{left:0;width:24%}
-#flowers[src$="/12.webp"],#flowers[src$="/10.webp"]{left:0;width:22%}
+#flowers[src$="/ceramic2.webp"]{left:0;width:24%}
+#flowers[src$="/ceramic3.webp"],#flowers[src$="/10.webp"]{left:0;width:22%}
 #cup[src$="/14.webp"]{height:25%}
 #cup[src$="/7.webp"]{height:24%}
 #board button:focus-visible {outline:2px solid #834c2a}
+body:not(.up) #enter{transition-delay:.85s,0s}

@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), modal=$('dialog'), panel=$('article')
 const opts=JSON.parse(localStorage.room||'[0,0,0,0]')
-const choices=[['壁纸','奶油米','浅粉','浅蓝','酒红','墨绿'],['花艺','白瓷 · 粉百合','玻璃 · 铁线莲','彩瓷 · 玫瑰','黑釉 · 牡丹','青陶 · 水仙','蓝瓷 · 樱花','琥珀 · 郁金香'],['饮品','咖啡','珍珠奶茶','清水','冰抹茶拿铁','柠檬茶','卡布奇诺','西柚气泡水'],['光线','跟随本地时间','清晨','白天','傍晚','夜晚']]
+const choices=[['壁纸','奶油米','浅粉','浅蓝','酒红','墨绿'],['花艺','白瓷 · 粉百合','象牙瓷 · 铁线莲','粉陶 · 玫瑰','黑釉 · 牡丹','青陶 · 水仙','蓝瓷 · 樱花','米陶 · 郁金香'],['饮品','咖啡','珍珠奶茶','清水','冰抹茶拿铁','柠檬茶','卡布奇诺','西柚气泡水'],['光线','跟随本地时间','清晨','白天','傍晚','夜晚']]
 
 // Blend adjacent views for 40 minutes around each local time boundary.
 function daylight(minutes,manual){
@@ -31,7 +31,7 @@ function render(){
  css.setProperty('--paint',['transparent','#ffd6e1','#cae3ff','#853846','#366156'][opts[0]])
  css.setProperty('--light','brightness('+(1-.35*night-.13*dawn-.08*sunset)+') sepia('+(.45*night+.34*sunset)+') saturate('+(1+.35*night+.48*sunset)+')')
  document.body.classList.toggle('dark',opts[0]>2||night>.6)
- $('#flowers').src='assets/'+[0,3,4,9,10,11,12][opts[1]]+'.webp'
+ $('#flowers').src='assets/'+[0,'ceramic0','ceramic1',9,10,'ceramic2','ceramic3'][opts[1]]+'.webp'
  $('#cup').src='assets/'+[5,6,7,13,14,15,16][opts[2]]+'.webp'
  $('#cup').classList.toggle('tall',[1,2,3,6].includes(opts[2]))
  $('time').textContent=d.toTimeString().slice(0,5)
@@ -40,10 +40,12 @@ function render(){
 render();setInterval(render,10000)
 function move(up){
  document.body.classList.toggle('up',up)
- $('#desk').inert=up;$('#wall').inert=!up
+ $('#desk').inert=up
+ $('#enter').inert=up
+ $('#wall').inert=!up
+ $(up?'#back':'#enter').focus({preventScroll:true})
 }
-$('#desk').onclick=()=>move(true)
-$('#desk').onkeydown=e=>{if(['Enter',' '].includes(e.key))move(true)}
+$('#enter').onclick=()=>move(true)
 $('#back').onclick=()=>move(false)
 $('#closeBtn').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
@@ -110,4 +112,33 @@ function openPage(i,photo){
  }
  list();modal.showModal()
 }
-document.body.addEventListener('click',e=>{if(e.target===document.body&&!modal.open)move(true)})
+
+$('.book').onclick=()=>{
+ const now=new Date()
+ const today=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+ panel.innerHTML='<h2>今日记录</h2><small></small>'
+ panel.querySelector('small').textContent=today
+ let count=0
+ names.forEach((name,i)=>{
+  const entries=JSON.parse(localStorage['entries'+i]||'[]')
+    .filter(entry=>entry.text.startsWith(today+' · '))
+  if(!entries.length)return
+  count+=entries.length
+  const heading=document.createElement('h3')
+  heading.textContent=name
+  const list=document.createElement('ul')
+  for(const entry of entries){
+   const row=document.createElement('li')
+   const status=i===1?(entry.done?'已完成 · ':'待办 · '):''
+   row.textContent=status+entry.text.slice(13).replace(/ · $/,'')
+   list.append(row)
+  }
+  panel.append(heading,list)
+ })
+ if(!count){
+  const empty=document.createElement('p')
+  empty.textContent='今天还没有记录。点击毛毡板，写下第一条吧。'
+  panel.append(empty)
+ }
+ modal.showModal()
+}
