@@ -1,0 +1,41 @@
+@font-face{font-family:script;src:url(assets/title.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#513622;background:#ece0cd;font:16px Georgia,"Noto Serif CJK SC",serif}main,section,.room,header,.paint,.sky,.lace{position:absolute;inset:0}main{overflow:hidden}section{transition:translate 1.15s cubic-bezier(.66,0,.23,1)}#desk{cursor:pointer;isolation:isolate}.room{background:url(assets/room.webp) center/100% 100%;filter:var(--light);transition:filter 1s;overflow:hidden}.paint{bottom:24.9%;background:var(--paint);mix-blend-mode:multiply;mask-image:linear-gradient(90deg,black 75%,transparent 80%)}.sky{left:90%;bottom:26%;background:var(--sky);mask-image:linear-gradient(90deg,transparent,#000 80%)}.lace{left:75%;bottom:22%;background:linear-gradient(95deg,transparent 12%,#fffc 28%,transparent 35%,#fff9 48%,transparent 60%);animation:sway 7s ease-in-out infinite alternate;transform-origin:top;filter:blur(6px)}
+@keyframes sway{to{transform:skew(-4deg)}}
+.item{position:absolute;bottom:17%;filter:drop-shadow(-.45vw .5vw .28vw #220e045c) drop-shadow(0 2px 1px #36190855)}
+#flowers{left:-1%;width:26%;height:48%;z-index:1;bottom:16%}.rack{left:17%;width:17%;height:23%;bottom:19%}.pens{right:14%;width:11%;height:30%}#cup{right:2%;width:12%;height:17%;bottom:13%}#cup.tall{height:25%;width:9%;right:4%}
+.clock{left:61%;bottom:19%;background:linear-gradient(125deg,#f4ebe0,#c5b49e);box-shadow:inset 2px -4px 4px #997d63,2px -3px 0 #fffaf0;border-radius:1vw;padding:.65vw;transform:perspective(400px) rotateY(-9deg);font:3vw monospace}
+time{display:block;background:#403831;color:#fff9de;padding:.3vw .55vw;border-radius:.55vw;text-shadow:0 0 5px #ffe3b5;letter-spacing:-.15vw}
+.book{width:36%;height:20%;left:32%;bottom:2%}.book img{width:100%;height:100%}.book i{position:absolute;left:50%;top:10%;width:47%;height:66%;background:linear-gradient(95deg,#caba9e,#fff8e7);clip-path:polygon(0 12%,80% 0,100% 92%,0 100%);transform-origin:left bottom;animation:turn 14s infinite}
+@keyframes turn{0%,80%,94%,100%{opacity:0;transform:rotateX(0)}82%,90%{opacity:.92;transform:perspective(500px) rotateX(-38deg) rotateY(-18deg)}}
+header{bottom:auto;display:flex;align-items:center;gap:12px;padding:clamp(18px,3vw,44px) 4%;pointer-events:none}button,input,select{color:inherit;font:inherit}button{border:0;cursor:pointer;background:#fffaf0bd;border-radius:30px;padding:9px 18px}button:hover,button[aria-pressed=true]{background:#fff;box-shadow:0 3px 14px #452e1626}header button,#closeBtn{pointer-events:auto;width:44px;height:44px;display:grid;place-items:center;padding:0;color:#523b28}svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.brand{margin-right:auto;display:flex;align-items:center;gap:12px;letter-spacing:.2em;font-weight:bold;font-size:18px}.brand svg{width:30px}
+.center{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}h1{font:clamp(84px,min(12vw,19vh),220px)/1.15 script;margin:.06em 0 .12em}#dateLine{display:flex;align-items:center;justify-content:center;gap:16px;letter-spacing:.22em;font-size:clamp(11px,1.1vw,17px)}#dateLine:before,#dateLine:after{content:"";width:38px;height:1px;background:currentColor;opacity:.55}.hint{font-size:14px;letter-spacing:.3em}.hint svg{display:block;margin:0 auto 4px;animation:lift 2s infinite alternate}@keyframes lift{to{translate:0 -5px}}
+.dark #desk,.dark:not(.up) .brand{color:#fff6df;text-shadow:0 1px 6px #381e0b88}
+#wall{translate:0 -100%;background:#e6d4bc;display:grid;place-items:center} .up section{translate:0 100%}.up #wall{translate:0}
+#board{position:relative;width:min(98vw,79dvh);aspect-ratio:1;background:url(assets/board.webp) center/cover;border:6px solid #aa7b53;box-shadow:0 8px 25px #52341654}
+#board button{position:absolute;width:30%;height:38%;background:none;padding:0}#board span{position:absolute;bottom:0;left:50%;translate:-50%;white-space:nowrap;background:#fffbefed;padding:4px 12px;border-radius:30px;font-size:clamp(12px,2vh,16px)}#board img{position:absolute;width:77%;height:62%;left:11%;top:11%;object-fit:cover}#back{position:absolute;bottom:2%}
+dialog{width:min(92vw,420px);padding:30px;border:none;border-radius:20px;background:#fffaf2;color:#513622;box-shadow:0 18px 80px #28130144}dialog::backdrop{background:#31211344;backdrop-filter:blur(4px)}#closeBtn{position:absolute;right:12px;top:12px;font-size:24px}h2{margin:0 0 22px}label,li{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0;overflow-wrap:anywhere}select,input,dialog button{border:1px solid #dac9b6;background:#f8eee0;padding:10px;border-radius:10px;max-width:100%}form{display:grid;gap:10px}form button{background:#674934;color:white}form button:hover{background:#845e43}ul{padding:0}small{opacity:.75}
+@media(max-aspect-ratio:1/1){main{height:min(100dvh,133.333vw);top:50%;translate:0 -50%;position:fixed}header{top:max(0px,50dvh - 66.666vw)}.center{top:43%}h1{font-size:17vw}.hint{font-size:12px}.rack{height:14%}#flowers{height:32%;width:28%;left:-3%}.pens{height:18%}#cup{height:10%}#cup.tall{height:15%}.book{height:15%;width:44%;left:28%;bottom:4%}#board{width:78vw}.brand{font-size:15px}header button{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.book i{display:none}}
+.room:after{content:"";position:absolute;inset:0;background:var(--lamp);pointer-events:none}
+@media(max-aspect-ratio:3/4){
+ main{height:100dvh}header{top:0}
+ .item{max-height:26vw;bottom:calc(25% - 8vw)}
+ #flowers{max-height:52vw;bottom:calc(25% - 10vw)}
+ .book{max-height:21vw;bottom:calc(25% - 28vw)}
+ #cup{max-height:15vw;bottom:calc(25% - 13vw)}
+ #cup.tall{max-height:23vw}
+ .center{top:44%}
+ #board{width:96vw}
+}
+/* Desktop composition: keep props proportional on wide monitors. */
+@media (min-aspect-ratio: 4/3) {
+  .center { top: 45%; }
+  h1 { font-size: min(12vw, 20vh); }
+  #flowers { left: 0; width: min(26vw, 45vh); height: min(30vw, 51vh); }
+  .rack { left: min(17vw, 30vh); width: min(17vw, 29vh); height: min(15vw, 25vh); }
+  .pens { right: min(15vw, 26vh); width: min(11vw, 19vh); height: min(18vw, 32vh); }
+  #cup { right: min(2vw, 4vh); width: min(12vw, 21vh); height: min(11vw, 19vh); }
+  #cup.tall { width: min(9vw, 16vh); height: min(16vw, 28vh); }
+  .clock { left: auto; right: min(27vw, 47vh); font-size: min(3vw, 5vh); padding: min(.65vw, 1vh); }
+  .book { width: min(35vw, 60vh); left: 50%; translate: -50%; height: min(16vw, 22vh); }
+}
